@@ -29,6 +29,7 @@
 - [快速安装与使用](#快速安装与使用)
 - [配套工程脚本与广播级质量门禁](#配套工程脚本与广播级质量门禁)
 - [仓库目录结构](#仓库目录结构)
+- [欢迎共建与 Roadmap](#欢迎共建与-roadmap)
 - [常见问题（FAQ）](#常见问题faq)
 
 ---
@@ -175,18 +176,24 @@ git clone https://github.com/ximitong753951-create/dual-character-course-video-s
 
 ## 配套工程脚本与广播级质量门禁
 
-### 1. 随库附带 3 个开箱即用 Python 脚本（`scripts/`）
+### 1. 随库附带 5 个开箱即用 Python 脚本（`scripts/`，纯标准库零依赖）
 
 ```bash
-# ① Freesound 免版税商用音效检索与并行下载（纯 Python 标准库，零外部依赖）
+# ① 一键体检双角色逐字脚本（查多关键词、元话语、跨集回顾与 REACT 密度）
+python3 scripts/lint_script.py examples/demo-episode/03_SCRIPT_1.1.md
+
+# ② 一键跑完交付三项硬检（ffprobe 编码规格 + EBU R128 响度 + 异常黑帧扫描）
+python3 scripts/qa_check.py path/to/your_final_video.mp4
+
+# ③ Freesound 免版税商用音效检索与并行下载
 python3 scripts/sfx.py freesound "soft whoosh" --license cc0 --urls
 python3 scripts/sfx.py freesound "ui click" --license cc0 --sort short -n 8 --urls
 python3 scripts/sfx.py get ./sfx_out fs:123456 fs:789012
 
-# ② Blender 场景防过曝静态体检（检查 World 照明分离、HSV 反照率压限与自动测光）
+# ④ Blender 场景防过曝静态体检（检查 World 照明分离、HSV 反照率压限与自动测光）
 python3 scripts/hook_blender_guard.py path/to/your_blender_scene.py
 
-# ③ Blender 前景像素自动测光硬闸模块（在 Blender Python 脚本中直接 import 调用）
+# ⑤ Blender 前景像素自动测光硬闸模块（在 Blender Python 脚本中直接 import 调用）
 # from blender_exposure_gate import split_world_camera_lighting, auto_expose_foreground
 ```
 
@@ -209,7 +216,11 @@ python3 scripts/hook_blender_guard.py path/to/your_blender_scene.py
 dual-character-course-video-skill/
 ├── README.md                                  # 项目图文总览与快速上手指南
 ├── SKILL.md                                   # Agent Skill 主入口（内置四步冷启动强引导 + 六阶段路由）
+├── CONTRIBUTING.md                            # 社区贡献指南与 PR 规范
 ├── LICENSE                                    # MIT License
+├── .github/                                   # GitHub Issue / PR 协作模板
+│   ├── ISSUE_TEMPLATE/
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
 │   └── images/                                # 仓库展示图、架构图与 visual-kit 渲染效果图
 │       ├── hero-banner.png
@@ -238,10 +249,12 @@ dual-character-course-video-skill/
 │   ├── 05-3d-studio-and-blender.md            # 3D 角色建模/贴图/180° 双演播室与 Blender 测光闸
 │   ├── 06-audio-export-sfx.md                 # 广播级 CBR 10M 导出、Whisper 对齐、三层混音与 SFX
 │   └── 07-colab-cloud-render.md               # Colab GPU 上云静态体检、看门狗、断连续跑与多机分片
-├── scripts/                                   # 纯通用可独立运行工程脚本
-│   ├── blender_exposure_gate.py
-│   ├── hook_blender_guard.py
-│   └── sfx.py
+├── scripts/                                   # 纯通用可独立运行工程脚本（纯标准库）
+│   ├── lint_script.py                         # 双角色逐字脚本红线一键体检器
+│   ├── qa_check.py                            # 广播级交付三项硬检一键脚本（ffprobe/ebur128/blackdetect）
+│   ├── sfx.py                                 # Freesound CC0/CC BY 免版税音效检索与下载
+│   ├── blender_exposure_gate.py               # Blender 前景自动测光硬闸
+│   └── hook_blender_guard.py                  # Blender 防过曝静态校验工具
 └── visual-kit/                                # 通用 4:3 浅色磨砂视觉笔记前端组件库
     ├── README.md
     ├── theme.js
@@ -249,6 +262,19 @@ dual-character-course-video-skill/
     ├── icons.js
     └── vendor/three.min.js
 ```
+
+---
+
+## 欢迎共建与 Roadmap
+
+非常欢迎通过 **Issue** 提建议或直接 **Fork + Pull Request** 一起打磨这套开源 Skill！详细规范请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+
+### 社区重点欢迎共建方向（Roadmap）
+- [ ] **更多 `visual-kit/` 主题色板与组件**：如暗调剧场风、暖纸杂志拼贴风、时间线对拍器组件、前后对比擦除滑块组件；
+- [ ] **多画幅响应式安全区预设**：原生支持竖版 `3:4`（`1080×1440`）与横版 `16:9`（`1920×1080`）一键切换；
+- [ ] **Whisper 词级强制对齐与 `.srt` 自动切片脚本**：补充开箱即用的 `scripts/align_subtitles.py`；
+- [ ] **英文版 Skill & 多学科示范案例**：补充英文 `SKILL.md` 及英语/理财/物理科普等非 AI 领域示范；
+- [ ] **Remotion / 开源 3D 演播室开放布景模板**：提供可直接运行的零版权开源 3D 双演播室脚手架。
 
 ---
 
