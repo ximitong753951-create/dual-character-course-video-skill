@@ -47,6 +47,26 @@
 
 ## 视觉效果与架构总览
 
+### 0. 真实落地成片效果展示（实渲染成片截帧 & 动态预览）
+> 以下截帧与动效片段直接截取自作者用本方法论跑通的真实成品剧集（`1440×1080 @ 30fps · CBR 10M` 实出画面）。本开源仓库本身**不绑定任何私人角色 IP**，使用本 Skill 时请按 Step 1 替换为你的自定义双角色。
+
+<p align="center">
+  <img src="docs/images/real-cases-gallery.jpg" alt="Real Rendered Production Episodes Gallery" width="98%" />
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/demo-clip-light-kit.gif" alt="Light Frosted Visual Kit Motion Demo" width="100%" /><br/>
+      <sub><strong>浅色磨砂视觉母版动效实录</strong>：多轨扫描线 + 词级标黄字幕 + 3D 破框小窗</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/demo-clip-dark-studio.gif" alt="Dark Studio and Character Reaction Motion Demo" width="100%" /><br/>
+      <sub><strong>暗调剧场与全幅角色反应镜实录</strong>：知识点转场切入全幅情绪吐槽镜头</sub>
+    </td>
+  </tr>
+</table>
+
 ### 1. Step 1 示范：双角色互补对话形象（学员提问 × 讲师拆解）
 > 下图为示范案例 [《极简 AI 创作课》](./examples/demo-episode/01_CHARACTER_SHEET.md) 中创建的虚拟双角色（小红狐「阿奇」× 猫头鹰「墨老师」）。你在使用本 Skill 时，可自由设定任意动物、卡通或拟人 IP 角色，并通过 3+ 不可漂移视觉锚点锁定跨期一致性。
 
@@ -193,6 +213,9 @@ dual-character-course-video-skill/
 ├── docs/
 │   └── images/                                # 仓库展示图、架构图与 visual-kit 渲染效果图
 │       ├── hero-banner.png
+│       ├── real-cases-gallery.jpg
+│       ├── demo-clip-light-kit.gif
+│       ├── demo-clip-dark-studio.gif
 │       ├── demo-dual-characters.jpg
 │       ├── visual-kit-showcase.png
 │       ├── layout-architecture.png
